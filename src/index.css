@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #eef2fb;
+  --color-navy-100: #d9e1f5;
+  --color-navy-200: #b3c3ea;
+  --color-navy-300: #8aa1da;
+  --color-navy-400: #5f7cc4;
+  --color-navy-500: #3b5bab;
+  --color-navy-600: #2a4590;
+  --color-navy-700: #1f3673;
+  --color-navy-800: #172a5a;
+  --color-navy-900: #0f1d40;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+/* ===================== IMPRESSÃO / PDF (A4 paisagem) ===================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.imp-documento {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #0f172a;
+}
+.imp-cabecalho {
+  border-bottom: 0.6mm solid #0f1d40;
+  margin-bottom: 3mm;
+  padding-bottom: 1.5mm;
+}
+.imp-titulo {
+  margin: 0;
+  text-align: center;
+  font-size: 17pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f1d40;
+}
+.imp-sub {
+  margin: 1mm 0 0;
+  text-align: center;
+  font-size: 10pt;
+  color: #334155;
+}
+.imp-semana {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 2.5mm;
+}
+.imp-semana h2 {
+  margin: 0;
+  padding: 1mm 3mm;
+  font-size: 10pt;
+  font-weight: 800;
+  color: #fff;
+  background: #172a5a;
+  border-radius: 1.5mm 1.5mm 0 0;
+}
+.imp-semana h2 span {
+  font-weight: 400;
+}
+.imp-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9pt;
+  line-height: 1.15;
+}
+.imp-tabela th {
+  padding: 0.6mm 1mm;
+  border: 0.25mm solid #94a3b8;
+  background: #d9e1f5;
+  color: #0f1d40;
+  font-weight: 700;
+  text-align: center;
+}
+.imp-tabela th small {
+  display: inline;
+  margin-left: 1.2mm;
+  font-size: 7.5pt;
+  font-weight: 400;
+  color: #475569;
+}
+.imp-tabela th.imp-esq {
+  text-align: left;
+}
+.imp-tabela td {
+  padding: 0.8mm 1mm;
+  border: 0.25mm solid #94a3b8;
+  text-align: center;
+  font-weight: 800;
+  font-size: 10pt;
+}
+.imp-tabela td.imp-gestor {
+  text-align: left;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #0f1d40;
+}
+.imp-gestor small {
+  display: inline;
+  margin-left: 1.5mm;
+  font-size: 7.5pt;
+  font-weight: 400;
+  color: #475569;
+}
+.imp-t {
+  background: #d1fae5;
+  color: #047857;
+}
+.imp-f {
+  background: #ffedd5;
+  color: #ea580c;
+}
+.imp-cob td {
+  background: #f1f5f9;
+  color: #0f1d40;
+}
+.imp-cob td.imp-alerta,
+.imp-alerta {
+  background: #fef3c7;
+  color: #b45309;
+}
+.imp-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2mm;
+  padding-top: 2mm;
+  border-top: 0.25mm solid #94a3b8;
+  font-size: 9pt;
+}
+.imp-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5mm;
+  margin-left: 4mm;
+}
+.imp-leg b {
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  line-height: 5mm;
+  text-align: center;
+  border-radius: 1mm;
+  border: 0.25mm solid #94a3b8;
+}
